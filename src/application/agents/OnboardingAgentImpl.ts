@@ -4,15 +4,15 @@ import { MerchantStatus } from '../../domain/entities/Merchant.js';
 import type { Merchant } from '../../domain/entities/Merchant.js';
 import { AgentStatus } from '../../domain/enums/AgentStatus.js';
 import type { AgentDiagnostic, AgentResult } from '../../domain/results/AgentResult.js';
-import { MockMerchantRepository } from '../../infrastructure/mocks/MockMerchantRepository.js';
+import type { MerchantRepository } from '../../domain/interfaces/MerchantRepository.js';
 
 /**
  * First business agent of the AGIL workflow.
  *
  * It validates whether a merchant has completed its initial onboarding and is
- * ready to continue through the workflow. It depends only on domain contracts
- * and the mock repository, so it can be replaced or tested without touching
- * infrastructure or orchestration concerns.
+ * ready to continue through the workflow. It depends only on domain contracts,
+ * so it can be replaced or tested without touching infrastructure or
+ * orchestration concerns.
  */
 export class OnboardingAgentImpl implements OnboardingAgent {
   /** Stable identifier of the agent. */
@@ -21,7 +21,7 @@ export class OnboardingAgentImpl implements OnboardingAgent {
   /** Human-readable name of the agent. */
   readonly name = 'Onboarding Agent';
 
-  private readonly repository: MockMerchantRepository;
+  private readonly repository: MerchantRepository;
 
   /**
    * Constructor injection keeps the agent free from static or global state,
@@ -29,7 +29,7 @@ export class OnboardingAgentImpl implements OnboardingAgent {
    *
    * @param repository - The merchant datasource.
    */
-  constructor(repository: MockMerchantRepository) {
+  constructor(repository: MerchantRepository) {
     this.repository = repository;
   }
 

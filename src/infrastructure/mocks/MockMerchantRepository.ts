@@ -1,5 +1,6 @@
 import type { Merchant } from '../../domain/entities/Merchant.js';
 import { MerchantStatus } from '../../domain/entities/Merchant.js';
+import type { MerchantRepository } from '../../domain/interfaces/MerchantRepository.js';
 
 /**
  * Simulates a merchant datasource for the workflow demo.
@@ -8,7 +9,7 @@ import { MerchantStatus } from '../../domain/entities/Merchant.js';
  * validation or I/O. It is meant to be replaced by a real repository backed
  * by a database without affecting consumers.
  */
-export class MockMerchantRepository {
+export class MockMerchantRepository implements MerchantRepository {
   /**
    * Finds a merchant by its stable identifier.
    *

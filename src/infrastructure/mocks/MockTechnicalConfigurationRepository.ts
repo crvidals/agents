@@ -1,4 +1,5 @@
 import type { TechnicalConfiguration } from '../../domain/entities/TechnicalConfiguration.js';
+import type { TechnicalConfigurationRepository } from '../../domain/interfaces/TechnicalConfigurationRepository.js';
 
 /**
  * Simulates a technical configuration datasource for the workflow prototype.
@@ -6,7 +7,7 @@ import type { TechnicalConfiguration } from '../../domain/entities/TechnicalConf
  * It returns a single fictional configuration for the demo merchant and
  * performs no real persistence, validation or I/O.
  */
-export class MockTechnicalConfigurationRepository {
+export class MockTechnicalConfigurationRepository implements TechnicalConfigurationRepository {
   /**
    * Finds a technical configuration by merchant identifier.
    *
