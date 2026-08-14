@@ -1,0 +1,40 @@
+{
+  "name": "agil-workflow-orchestrator",
+  "version": "1.0.0",
+  "description": "Prototype of an agent orchestration workflow for merchant onboarding.",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/api.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main/api.ts",
+    "demo": "tsx src/main/demo.ts",
+    "build": "tsc --project tsconfig.json",
+    "start": "node dist/main/api.js",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "keywords": [
+    "workflow",
+    "orchestrator",
+    "agent",
+    "architecture",
+    "typescript",
+    "express",
+    "clean-architecture"
+  ],
+  "author": "Cristian Vidal",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}
