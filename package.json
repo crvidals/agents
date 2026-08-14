@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "tsx watch src/main/api.ts",
-    "demo": "tsx src/main/demo.ts",
+    "demo": "tsx src/demo/index.ts",
     "build": "tsc --project tsconfig.json",
     "start": "node dist/main/api.js",
     "test": "jest --passWithNoTests",
@@ -36,6 +36,7 @@
   "license": "MIT",
   "devDependencies": {
     "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
     "@types/node": "^26.2.0",
     "eslint": "^10.8.1",
     "jest": "^30.4.2",
