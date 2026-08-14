@@ -77,7 +77,13 @@ src/
 │   └── results/         # AgentResult, WorkflowResult
 ├── infrastructure/
 │   └── mocks/           # MockMerchantRepository, MockTechnicalConfigurationRepository
+├── interfaces/
+│   └── http/            # Express app, chat router and controller
+├── main/                # api.ts (web server entrypoint)
 └── demo/                # runWorkflow.ts (composition root), index.ts (entrypoint)
+
+public/
+└── index.html           # AI Agent Playground web UI
 
 tests/
 ├── application/         # Unit tests: agents, orchestrator, factory
@@ -113,6 +119,73 @@ npm run demo
 ```
 
 The demo prints a `WorkflowResult`. With the current mock data the workflow finishes with **`WARNING`** because the merchant's webhook is intentionally disabled (`TECH_WEBHOOK_DISABLED`); the disabled webhook is a non-blocking warning, so the workflow continues.
+
+### Web playground (HTTP interface)
+
+Starts an Express server that serves the **AI Agent Playground** web UI and exposes the `POST /api/chat` endpoint. The interface lets you run each existing business agent from the browser:
+
+```bash
+npm run dev          # or: npm run build && npm run start
+```
+
+Then open **http://localhost:3000**.
+
+> **No environment variables are required** for this prototype: the business agents do not use API keys or credentials. If you later connect an external AI provider, put its keys in a `.env` file and read them server-side only — never in the browser.
+
+#### Using the endpoint
+
+```http
+POST /api/chat
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "merchant-001",
+  "agent": "agent1"
+}
+```
+
+| Field | Value | Default |
+|-------|-------|---------|
+| `message` | Merchant identifier to evaluate (required, string) | — |
+| `agent` | `agent1` (Onboarding) or `agent2` (Technical Configuration) | `agent1` |
+
+The `message` is used as the merchant identifier to evaluate, so unknown ids demonstrate the agents' failure paths (e.g. `merchant-999`).
+
+#### Testing the agents
+
+**Option A — Web interface** (`public/index.html`, served automatically):
+
+Open http://localhost:3000, pick an agent with the selector and type a merchant id below.
+
+**Option B — curl** (no browser needed):
+
+```bash
+# Agent 1 (Onboarding) — existing and active merchant
+curl -X POST http://localhost:3000/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"merchant-001","agent":"agent1"}'
+
+# Agent 2 (Technical Configuration) — existing merchant, webhook disabled
+curl -X POST http://localhost:3000/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"merchant-001","agent":"agent2"}'
+
+# Failure path — unknown merchant
+curl -X POST http://localhost:3000/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"merchant-999","agent":"agent1"}'
+```
+
+#### Example messages to try
+
+| Message | Agent | Result |
+|---------|-------|--------|
+| `merchant-001` | Agent 1 | `SUCCESS` — merchant exists and is active |
+| `merchant-001` | Agent 2 | `WARNING` — webhook disabled |
+| `merchant-999` | Agent 1 | `FAILED` — `ONBOARDING_MERCHANT_NOT_FOUND` |
+| `merchant-999` | Agent 2 | `FAILED` — `TECH_CONFIGURATION_NOT_FOUND` |
 
 ### Run the checks
 
@@ -151,9 +224,9 @@ Tests:       54 passed, 54 total
 | Script | Description |
 |--------|-------------|
 | `npm run demo` | Run the workflow demo (`src/demo/index.ts`) |
-| `npm run dev` | Watch mode for the Express API entrypoint |
+| `npm run dev` | Start the web playground server in watch mode (`src/main/api.ts`) |
 | `npm run build` | Compile with `tsc` to `dist/` |
-| `npm run start` | Run the compiled API entrypoint |
+| `npm run start` | Run the compiled web playground server |
 | `npm test` | Run Jest tests |
 | `npm run typecheck` | Run TypeScript validation without emitting |
 | `npm run lint` | Run ESLint |
